@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our portfolio of successful marketing and creative campaigns. Real case studies showcasing our work and results for clients across industries.">
+    <meta name="keywords" content="portfolio, case studies, marketing campaigns, creative projects, client success stories">
+    <meta name="author" content="Game Changers">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Portfolio - Game Changers">
+    <meta property="og:description" content="Explore our portfolio of successful marketing and creative campaigns">
+    
+    <title>Portfolio - Game Changers | Our Work & Case Studies</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="assets/images/GCC.jpg">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Critical CSS for Preloader -->
+    <style>
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gc-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <img src="assets/images/GCC.jpg" alt="Game Changers Logo" class="preloader-logo">
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/images/GCC.jpg" alt="Game Changers Logo" class="navbar-logo">
+                <span class="brand-text">GAME CHANGERS</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="portfolio.html">Portfolio</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-sm btn-outline-secondary" id="themeToggle" title="Toggle Dark Mode" aria-label="Toggle dark mode">
+                        <i class="bi bi-moon-fill" id="themeIcon"></i>
+                    </button>
+                    <a href="contact.html" class="btn btn-primary btn-sm">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-gradient-primary text-white py-4" style="padding-top: 100px !important;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center" data-scroll-reveal>
+                    <h1 class="display-4 fw-bold mb-3 page-header-title">Our Portfolio</h1>
+                    <p class="lead page-header-text">Real results from real campaigns. Explore how we've helped businesses transform their brands and achieve extraordinary growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section with Sidebar Filters -->
+    <section class="section portfolio-section" id="portfolio">
+        <div class="container">
+            <div class="row">
+                <!-- Filter Sidebar -->
+                <div class="col-lg-3 col-md-4 mb-4" data-scroll-reveal>
+                    <div class="portfolio-filter-sidebar">
+                        <h5 class="filter-sidebar-title mb-4">Filter Projects</h5>
+                        <div class="filter-checkbox-group">
+                            <div class="filter-checkbox-item">
+                                <input type="checkbox" id="filter-all" class="filter-checkbox" data-filter="all" checked>
+                                <label for="filter-all" class="filter-label">All Projects</label>
+                            </div>
+                            <div class="filter-checkbox-item">
+                                <input type="checkbox" id="filter-marketing" class="filter-checkbox" data-filter="marketing" checked>
+                                <label for="filter-marketing" class="filter-label">Digital Marketing</label>
+                            </div>
+                            <div class="filter-checkbox-item">
+                                <input type="checkbox" id="filter-design" class="filter-checkbox" data-filter="design" checked>
+                                <label for="filter-design" class="filter-label">Brand Identity</label>
+                            </div>
+                            <div class="filter-checkbox-item">
+                                <input type="checkbox" id="filter-web" class="filter-checkbox" data-filter="web" checked>
+                                <label for="filter-web" class="filter-label">Web Development</label>
+                            </div>
+                            <div class="filter-checkbox-item">
+                                <input type="checkbox" id="filter-social" class="filter-checkbox" data-filter="social" checked>
+                                <label for="filter-social" class="filter-label">Social Media</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Grid -->
+                <div class="col-lg-9 col-md-8">
+                    <div class="row g-4" id="portfolioGrid">
+                <!-- Portfolio Item 1 -->
+                <div class="col-md-6 col-lg-4 portfolio-item" data-category="marketing" data-scroll-reveal data-delay="100">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal1">
+                        <div class="portfolio-image">
+                            <img src="assets/images/dm3.jpg" alt="TechStart Inc. - 300% Growth Campaign" class="portfolio-image-file">
+                            <div class="portfolio-overlay">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Digital Marketing</span>
+                            <h4 class="portfolio-title">TechStart Inc. - 300% Growth Campaign</h4>
+                            <p class="portfolio-description">Comprehensive digital marketing strategy that increased engagement by 300% and doubled revenue in 6 months.</p>
+                            <div class="portfolio-results mt-3">
+                                <span class="badge bg-success">300% Engagement</span>
+                                <span class="badge bg-success">200% Revenue</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="col-md-6 col-lg-4 portfolio-item" data-category="design" data-scroll-reveal data-delay="200">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal2">
+                        <div class="portfolio-image">
+                            <img src="assets/images/dm5.jpeg" alt="Creative Labs - Complete Rebrand" class="portfolio-image-file">
+                            <div class="portfolio-overlay">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Brand Identity</span>
+                            <h4 class="portfolio-title">Creative Labs - Complete Rebrand</h4>
+                            <p class="portfolio-description">Full brand transformation including logo design, brand guidelines, website redesign, and marketing collateral.</p>
+                            <div class="portfolio-results mt-3">
+                                <span class="badge bg-success">150% Recognition</span>
+                                <span class="badge bg-success">Award Winner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="col-md-6 col-lg-4 portfolio-item" data-category="social" data-scroll-reveal data-delay="300">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal3">
+                        <div class="portfolio-image">
+                            <img src="assets/images/socialmedia.jpeg" alt="GrowthCo - Social Media Transformation" class="portfolio-image-file">
+                            <div class="portfolio-overlay">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Social Media</span>
+                            <h4 class="portfolio-title">GrowthCo - Social Media Transformation</h4>
+                            <p class="portfolio-description">Strategic social media campaign that built a community of 100K+ engaged followers and increased website traffic by 250%.</p>
+                            <div class="portfolio-results mt-3">
+                                <span class="badge bg-success">100K+ Followers</span>
+                                <span class="badge bg-success">250% Traffic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="col-md-6 col-lg-4 portfolio-item" data-category="web" data-scroll-reveal data-delay="400">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal4">
+                        <div class="portfolio-image">
+                            <img src="assets/images/dm6.jpg" alt="E-Commerce Platform - Conversion Optimization" class="portfolio-image-file">
+                            <div class="portfolio-overlay">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Web Design</span>
+                            <h4 class="portfolio-title">E-Commerce Platform - Conversion Optimization</h4>
+                            <p class="portfolio-description">Complete website redesign focused on user experience and conversion optimization, resulting in a 400% increase in online sales.</p>
+                            <div class="portfolio-results mt-3">
+                                <span class="badge bg-success">400% Sales</span>
+                                <span class="badge bg-success">3x Conversion</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="col-md-6 col-lg-4 portfolio-item" data-category="marketing" data-scroll-reveal data-delay="500">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal5">
+                        <div class="portfolio-image">
+                            <img src="assets/images/dm7.jpeg" alt="B2B SaaS - Organic Growth Strategy" class="portfolio-image-file">
+                            <div class="portfolio-overlay">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">SEO & Content</span>
+                            <h4 class="portfolio-title">B2B SaaS - Organic Growth Strategy</h4>
+                            <p class="portfolio-description">Comprehensive SEO and content marketing strategy that increased organic traffic by 500% and generated 200+ qualified leads per month.</p>
+                            <div class="portfolio-results mt-3">
+                                <span class="badge bg-success">500% Traffic</span>
+                                <span class="badge bg-success">200+ Leads/Month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="col-md-6 col-lg-4 portfolio-item" data-category="marketing" data-scroll-reveal data-delay="600">
+                    <div class="portfolio-card" data-bs-toggle="modal" data-bs-target="#portfolioModal6">
+                        <div class="portfolio-image">
+                            <img src="assets/images/videomaketing.jpeg" alt="Fitness Brand - Video Campaign Success" class="portfolio-image-file">
+                            <div class="portfolio-overlay">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Video Marketing</span>
+                            <h4 class="portfolio-title">Fitness Brand - Video Campaign Success</h4>
+                            <p class="portfolio-description">Multi-channel video marketing campaign including TV commercials, social media videos, and YouTube ads that increased brand awareness by 350%.</p>
+                            <div class="portfolio-results mt-3">
+                                <span class="badge bg-success">350% Awareness</span>
+                                <span class="badge bg-success">15M+ Views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Modals -->
+    <div class="modal fade" id="portfolioModal1" tabindex="-1" aria-labelledby="portfolioModal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="portfolioModal1Label">TechStart Inc. - 300% Growth Campaign</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary mb-3">Project Overview</h6>
+                    <p>Comprehensive digital marketing strategy that increased engagement by 300% and doubled revenue in 6 months through SEO, PPC, and content marketing.</p>
+                    <h6 class="text-primary mb-3 mt-4">Key Results</h6>
+                    <ul>
+                        <li>300% increase in engagement</li>
+                        <li>200% revenue growth</li>
+                        <li>450% ROI on ad spend</li>
+                        <li>Top 3 rankings for target keywords</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="portfolioModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Creative Labs - Complete Rebrand</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary mb-3">Project Overview</h6>
+                    <p>Full brand transformation including logo design, brand guidelines, website redesign, and marketing collateral that positioned them as industry leaders.</p>
+                    <h6 class="text-primary mb-3 mt-4">Key Results</h6>
+                    <ul>
+                        <li>150% increase in brand recognition</li>
+                        <li>80% improvement in lead quality</li>
+                        <li>Award-winning design</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="portfolioModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">GrowthCo - Social Media Transformation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary mb-3">Project Overview</h6>
+                    <p>Strategic social media campaign that built a community of 100K+ engaged followers and increased website traffic by 250% through organic and paid strategies.</p>
+                    <h6 class="text-primary mb-3 mt-4">Key Results</h6>
+                    <ul>
+                        <li>100K+ followers gained</li>
+                        <li>250% increase in website traffic</li>
+                        <li>180% ROI on social ad spend</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="portfolioModal4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">E-Commerce Platform - Conversion Optimization</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary mb-3">Project Overview</h6>
+                    <p>Complete website redesign focused on user experience and conversion optimization, resulting in a 400% increase in online sales and improved customer satisfaction.</p>
+                    <h6 class="text-primary mb-3 mt-4">Key Results</h6>
+                    <ul>
+                        <li>400% increase in online sales</li>
+                        <li>60% reduction in bounce rate</li>
+                        <li>3x improvement in conversion rate</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="portfolioModal5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">B2B SaaS - Organic Growth Strategy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary mb-3">Project Overview</h6>
+                    <p>Comprehensive SEO and content marketing strategy that increased organic traffic by 500% and generated 200+ qualified leads per month through thought leadership content.</p>
+                    <h6 class="text-primary mb-3 mt-4">Key Results</h6>
+                    <ul>
+                        <li>500% increase in organic traffic</li>
+                        <li>200+ qualified leads/month</li>
+                        <li>Top 3 rankings for target keywords</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="portfolioModal6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Fitness Brand - Video Campaign Success</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary mb-3">Project Overview</h6>
+                    <p>Multi-channel video marketing campaign including TV commercials, social media videos, and YouTube ads that increased brand awareness by 350% and drove 50K+ app downloads.</p>
+                    <h6 class="text-primary mb-3 mt-4">Key Results</h6>
+                    <ul>
+                        <li>350% increase in brand awareness</li>
+                        <li>50K+ app downloads</li>
+                        <li>15M+ video views</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="section cta-section" id="cta">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center" data-scroll-reveal>
+                    <h2 class="display-5 fw-bold mb-4 text-white">Ready to Create Your Success Story?</h2>
+                    <p class="lead mb-5 text-white">
+                        Let's discuss how we can help you achieve similar results for your business.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="contact.html" class="btn btn-primary btn-lg px-5">
+                            <i class="bi bi-envelope me-2"></i>Start Your Project
+                        </a>
+                        <a href="services.html" class="btn btn-outline-light btn-lg px-5">
+                            <i class="bi bi-info-circle me-2"></i>View Our Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <img src="assets/images/GCC.jpg" alt="Game Changers Logo" class="footer-logo me-2">
+                        GAME CHANGERS
+                    </h5>
+                    <p class="text-muted">
+                        Transforming brands through innovative marketing and creative solutions. 
+                        We deliver excellence, drive growth, and build the future.
+                    </p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Twitter">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="services.html">Digital Marketing</a></li>
+                        <li><a href="services.html">Creative Design</a></li>
+                        <li><a href="services.html">Brand Strategy</a></li>
+                        <li><a href="services.html">Web Development</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <ul class="list-unstyled footer-contact">
+                        <li class="mb-2">
+                            <i class="bi bi-envelope me-2"></i>
+                            <a href="mailto:hello@gamechangers.com">hello@gamechangers.com</a>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-telephone me-2"></i>
+                            <a href="tel:+1234567890">+1 (234) 567-890</a>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt me-2"></i>
+                            123 Marketing St, Creative City, CC 12345
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="text-muted mb-0">
+                        &copy; 2025 Game Changers. All rights reserved. | 
+                        <a href="#" class="text-muted">Privacy Policy</a> | 
+                        <a href="#" class="text-muted">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    
+    <!-- Portfolio Filter JS -->
+    <script>
+        // Portfolio Filter Functionality with Checkboxes
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterCheckboxes = document.querySelectorAll('.filter-checkbox');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const filterAllCheckbox = document.getElementById('filter-all');
+
+            function filterPortfolio() {
+                const selectedFilters = [];
+                
+                // Get all checked checkboxes (except 'all')
+                filterCheckboxes.forEach(checkbox => {
+                    if (checkbox.checked && checkbox.getAttribute('data-filter') !== 'all') {
+                        selectedFilters.push(checkbox.getAttribute('data-filter'));
+                    }
+                });
+
+                // If 'all' is checked or no filters selected, show all
+                const showAll = filterAllCheckbox.checked || selectedFilters.length === 0;
+
+                portfolioItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    const shouldShow = showAll || selectedFilters.includes(itemCategory);
+
+                    if (shouldShow) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            }
+
+            // Handle 'All Projects' checkbox
+            filterAllCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    // Uncheck all other checkboxes
+                    filterCheckboxes.forEach(checkbox => {
+                        if (checkbox !== this) {
+                            checkbox.checked = false;
+                        }
+                    });
+                }
+                filterPortfolio();
+            });
+
+            // Handle individual category checkboxes
+            filterCheckboxes.forEach(checkbox => {
+                if (checkbox !== filterAllCheckbox) {
+                    checkbox.addEventListener('change', function() {
+                        // If any category is checked, uncheck 'all'
+                        if (this.checked) {
+                            filterAllCheckbox.checked = false;
+                        }
+                        // If all categories are unchecked, check 'all'
+                        const anyChecked = Array.from(filterCheckboxes).some(cb => 
+                            cb !== filterAllCheckbox && cb.checked
+                        );
+                        if (!anyChecked) {
+                            filterAllCheckbox.checked = true;
+                        }
+                        filterPortfolio();
+                    });
+                }
+            });
+
+            // Initial filter
+            filterPortfolio();
+        });
+    </script>
+</body>
+</html>
+
